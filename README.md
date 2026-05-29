@@ -6,7 +6,7 @@ O arquivo `pedido.py` contém uma classe `Pedido` com um método `calcular_frete
 
 No entanto, ele viola o Princípio Aberto/Fechado. O que acontece se precisarmos adicionar um novo frete "DRONE" (taxa fixa de R$ 25)? Teremos que modificar a classe `Pedido`, adicionando outro `elif`.
 
-2. Tarefa - Padrão Strategy)
+2. Tarefa - Padrão Strategy
 
 Sua tarefa é refatorar este código usando o **Padrão Strategy**.
 

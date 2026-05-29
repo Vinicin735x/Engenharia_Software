@@ -1,28 +1,40 @@
+"""
+Valida o Padrão Strategy trocando estratégias em tempo de execução.
+Nenhuma lógica de frete existe aqui — apenas orquestração.
+"""
 from pedido import Pedido
+from estrategia_frete import (
+    FreteSedex, FretePac, FreteTransportadora, FreteMotoboy, FreteDrone
+)
+
 
 def main():
     print("*" * 30)
-    print("Executando Versão Inicial")
+    print("Executando Versão Refatorada")
     print("*" * 30)
-    
+
     pedido = Pedido(peso_kg=2.5)
 
-    frete_sedex = pedido.calcular_frete("SEDEX")
-    print(f"Valor do frete SEDEX: R$ {frete_sedex:.2f}")  
+    pedido.set_estrategia(FreteSedex())
+    print(f"Frete SEDEX: R$ {pedido.calcular_frete():.2f}")
 
-    frete_pac = pedido.calcular_frete("PAC")
-    print(f"Valor do frete PAC: R$ {frete_pac:.2f}")  
-    
-    frete_transp = pedido.calcular_frete("TRANSPORTADORA")
-    print(f"Valor do frete TRANSPORTADORA: R$ {frete_transp:.2f}") 
-    
-    frete_motoboy = pedido.calcular_frete("MOTOBOY")
-    print(f"Valor do frete MOTOBOY: R$ {frete_motoboy:.2f}") 
+    pedido.set_estrategia(FretePac())
+    print(f"Frete PAC: R$ {pedido.calcular_frete():.2f}")
 
+    pedido.set_estrategia(FreteTransportadora())
+    print(f"Frete TRANSPORTADORA: R$ {pedido.calcular_frete():.2f}")
+
+    pedido.set_estrategia(FreteMotoboy())
+    print(f"Frete MOTOBOY: R$ {pedido.calcular_frete():.2f}")
+
+    pedido.set_estrategia(FreteDrone())
+    print(f"Frete DRONE: R$ {pedido.calcular_frete():.2f}")
+
+    print()
+    print("--- Pedido diferente, mesma estratégia ---")
     pedido2 = Pedido(peso_kg=10.0)
-    frete_pac = pedido.calcular_frete("PAC")
-    print(f"Valor do frete PAC: R$ {frete_pac:.2f}") 
+    pedido2.set_estrategia(FretePac())
+    print(f"Frete PAC (10kg): R$ {pedido2.calcular_frete():.2f}")
 
-#ponto de entrada para execução
 if __name__ == "__main__":
     main()
